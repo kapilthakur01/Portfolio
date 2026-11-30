@@ -48,8 +48,8 @@ function Landing({ onPick, lastUsed }) {
             src={photoSrc}
             alt={profile?.name || 'Portfolio'}
             className={styles.avatar}
-            width={124}
-            height={124}
+            width={112}
+            height={112}
           />
         </div>
         <div className={styles.nameplate}>
@@ -58,9 +58,13 @@ function Landing({ onPick, lastUsed }) {
           <span className={styles.nameDim}>:~$</span>
         </div>
         <h1 className={styles.title}>
-          {profile?.name || 'Kapil Kumar Rajput'}
+          {profile?.name || 'Kapil Thakur'}
         </h1>
-        <p className={styles.role}>{profile?.role || 'MERN Stack Developer'} &middot; Full-Stack &amp; Systems</p>
+        <p className={styles.role}>{profile?.role || 'MERN Stack Developer'}</p>
+        <div className={styles.statusPill}>
+          <span className={styles.statusDot} />
+          Available for Roles
+        </div>
       </header>
 
       <p className={styles.prompt}>Choose an interface:</p>
@@ -74,16 +78,16 @@ function Landing({ onPick, lastUsed }) {
           onMouseLeave={() => setHovered(null)}
           onClick={() => onPick('gui')}
         >
-          <div className={styles.cardIcon} aria-hidden="true">{'⊞'}</div>
+          <div className={styles.cardIcon} aria-hidden="true">⊞</div>
           <div className={styles.cardLabel}>GUI Mode</div>
           <div className={styles.cardDesc}>
-            macOS-inspired desktop with draggable widgets and windowed apps.
+            Desktop with widgets, draggable windows &amp; bento-style apps.
           </div>
-          <div className={`${styles.cardHint} ${lastUsed === 'gui' ? '' : ''}`}>
-            {lastUsed === 'gui' ? 'Last used' : 'Desktop'}
+          <div className={styles.cardHint}>
+            {lastUsed === 'gui' ? '← Last used' : 'Desktop'}
           </div>
         </button>
-        
+
         {/* CLI card */}
         <button
           id="pick-cli"
@@ -92,24 +96,34 @@ function Landing({ onPick, lastUsed }) {
           onMouseLeave={() => setHovered(null)}
           onClick={() => onPick('cli')}
         >
-          <div className={styles.cardIcon} aria-hidden="true">{`> _`}</div>
+          <div className={styles.cardIcon} aria-hidden="true">&gt;_</div>
           <div className={styles.cardLabel}>CLI Mode</div>
           <div className={styles.cardDesc}>
-            Interactive terminal shell with native commands and tab completion.
+            Interactive terminal with commands, autocomplete &amp; history.
           </div>
           <div className={styles.cardHint}>
-            {lastUsed === 'cli' ? 'Last used' : 'Terminal'}
+            {lastUsed === 'cli' ? '← Last used' : 'Terminal'}
           </div>
         </button>
+      </div>
 
+      {/* Keyboard shortcuts hint */}
+      <div className={styles.shortcutsHint} aria-hidden="true">
+        <span className={styles.kbdGroup}>
+          <span className={styles.kbd}>Ctrl</span>
+          <span className={styles.kbd}>K</span>
+          <span>or</span>
+          <span className={styles.kbd}>`</span>
+          <span>to toggle modes</span>
+        </span>
       </div>
 
       <footer className={styles.footer}>
-        <a href={profile?.links?.github || 'https://github.com/kapil'} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <span aria-hidden="true"> · </span>
-        <a href={profile?.links?.linkedin || 'https://linkedin.com/in/kapil'} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span aria-hidden="true"> · </span>
-        <a href={`mailto:${profile?.email || 'kr8724318@gmail.com'}`}>Email</a>
+        <a href={profile?.links?.github || 'https://github.com/kapilthakur01'} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span className={styles.footerSep} aria-hidden="true">·</span>
+        <a href={profile?.links?.linkedin || 'https://linkedin.com/in/kapilthakur1'} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span className={styles.footerSep} aria-hidden="true">·</span>
+        <a href={`mailto:${profile?.email || 'thakurkapil2007@gmail.com'}`}>Email</a>
       </footer>
     </div>
   );

@@ -54,7 +54,7 @@
   transition: background 120ms;
 }
 .appIcon:active { background: rgba(255,255,255,0.05); }
-.appIcon:focus-visible { outline: 2px solid var(--gui-accent, #4ecca3); outline-offset: 2px; }
+.appIcon:focus-visible { outline: 2px solid var(--gui-accent, #06B6D4); outline-offset: 2px; }
 
 .iconBox {
   width: 64px;
@@ -94,7 +94,7 @@
 .cliBtn {
   background: rgba(78,204,163,0.1);
   border: 1px solid rgba(78,204,163,0.3);
-  color: var(--gui-accent, #4ecca3);
+  color: var(--gui-accent, #06B6D4);
   font-size: 14px;
   font-family: var(--gui-font-mono);
   padding: 12px 28px;

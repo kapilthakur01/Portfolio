@@ -77,19 +77,11 @@ html {
 
 body {
   font-family: var(--font-mono);
-  background-color: var(--bg);
-  color: var(--text-primary);
+  background-color: #09090b;
+  color: #f4f4f5;
   height: 100%;
-  overflow: hidden;          /* page itself never scrolls */
-  background-image: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(78, 204, 163, 0.015) 2px,
-    rgba(78, 204, 163, 0.015) 4px
-  );
-  /* Mobile: allow touch scrolling inside scrollable children */
-  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Mobile: prevent zoom on input focus (iOS) */
